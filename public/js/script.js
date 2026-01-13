@@ -25,3 +25,22 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
 }).addTo(map);
 
 const marker= {};
+
+socket.on("Receive-location", (data) => {
+    const id=data.id;
+    const lat=data.lat;
+    const lon=data.lon; 
+    map.setView([lat, lon], 13);
+    if(marker[id]){
+        marker[id].setLatLng([lat, lon]);
+    } else {
+        marker[id] = L.marker([lat, lon]).addTo(map);
+    }
+
+    socket.on("user-disconnected", (id) => {    
+        if (marker[id]) {
+            map.removeLayer(marker[id]);
+            delete marker[id];
+        }
+    });
+});

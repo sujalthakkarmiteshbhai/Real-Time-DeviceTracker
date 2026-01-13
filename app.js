@@ -22,8 +22,16 @@ const io = socketIO(httpServer, {
 
 io.on("connection", (socket) => {
     socket.on("send-location", (data) => {
-        io.emit("Receive-location", {id:socket.id},...data);
+        io.emit("Receive-location", {id:socket.id,...data});
     });
+    socket.on("disconnect", () => {     
+      io.emit("user-disconnected", socket.id);
+    
+    });
+
+
+
+
     console.log('New client connected:');
 });
 
